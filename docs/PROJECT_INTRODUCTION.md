@@ -94,7 +94,7 @@ flowchart LR
 
 > 以下所有数据均来自本机 GPU 真实训练及真实 DeepSeek API 分层评测的落盘实验报告，无任何模拟或估算数字。
 
-### 4.1 跨品类离线消融实验（`N = 750` 留出测试用户，[ablation_report.json](file:///d:/projects/llm-recsys/experiments/ablation_report.json)）
+### 4.1 跨品类离线消融实验（`N = 750` 留出测试用户，[ablation_report.json](../experiments/ablation_report.json)）
 
 | 模型 | 全局 R@20 | 全局 NDCG@10 | 冷启动 NDCG@10 | 跨域 NDCG@10 | 预期客单 AOV@10 | 多样性 ILD@10 | P95 延迟 |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -109,7 +109,7 @@ flowchart LR
 | **DIN + LightGBM Stacking** | **4.67%** | **2.02%** | **1.57%** | **1.23%** | $21.2 | 0.162 | 28.9 ms |
 | **Ensemble + 多目标（GMV 均衡）** | 4.53% | **2.11%** | 1.35% | 1.17% | **$23.8** | 0.162 | 29.1 ms |
 
-### 4.2 真实 DeepSeek 离线帕累托前沿评测（正交分层测试集 `N = 165`，[pareto_report.json](file:///d:/projects/llm-recsys/experiments/pareto_report.json)）
+### 4.2 真实 DeepSeek 离线帕累托前沿评测（正交分层测试集 `N = 165`，[pareto_report.json](../experiments/pareto_report.json)）
 
 | 策略 | 全局 NDCG@10 | 全局 R@10 | 冷启动 NDCG@10 | 跨域 NDCG@10 | 端到端 P95 延迟 | 千次请求成本 |
 | :--- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -120,7 +120,7 @@ flowchart LR
 | **Distilled Student Reranker (RTX 4070)** | **3.16%** | **4.85%** | **4.21%** | **2.73%** | **58.0 ms（53.1×）** | **$0.040（-96.1%）** |
 | **Adaptive LLM Router（45.5% LLM）** | 2.81% | **4.85%** | 3.15% | **2.73%** | 2,989.1 ms | **$0.488（-52.6%）** |
 
-### 4.3 FastAPI 高并发线上服务压测（单 Worker，20 并发，`N = 160`，[serving_load_test.json](file:///d:/projects/llm-recsys/experiments/serving_load_test.json)）
+### 4.3 FastAPI 高并发线上服务压测（单 Worker，20 并发，`N = 160`，[serving_load_test.json](../experiments/serving_load_test.json)）
 
 | 在线重排模式 | 实测吞吐 QPS | P50 延迟 | P95 延迟 | P99 延迟 | 错误率 |
 | :--- | ---: | ---: | ---: | ---: | ---: |
@@ -151,7 +151,7 @@ flowchart LR
 - **后端与前端**：FastAPI + Uvicorn + SSE 流式推送 + Pydantic v2；React 19 + TypeScript + Vite 6（手动分包）+ Tailwind CSS v4 + ECharts 5。
 
 ```text
-d:\projects\llm-recsys\
+llm-recsys/
 ├── configs/default.yaml              # 全链路超参、模型权重、网关默认值与路由阈值配置
 ├── src/
 │   ├── core/                         # 配置加载、SQLite 持久化、通用 LLM 网关（llm_client.py）与 13 服务商注册表（llm_providers.py）

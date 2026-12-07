@@ -11,7 +11,7 @@
 
 ## 0. 检测前置检查（环境与服务启动）
 
-如果服务尚未运行，请在项目根目录 `d:\projects\llm-recsys` 下使用 PowerShell 一键启动：
+如果服务尚未运行，请在项目根目录 `llm-recsys/` 下使用 PowerShell 一键启动：
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\scripts\start_dev.ps1
