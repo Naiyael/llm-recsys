@@ -27,7 +27,10 @@ const TABS: Array<{ key: TabKey; label: string }> = [
 ];
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<TabKey>('profile');
+  const [activeTab, setActiveTab] = useState<TabKey>(() => {
+    const q = new URLSearchParams(window.location.search).get('tab') as TabKey | null;
+    return q && ['profile', 'funnel', 'steering', 'cohorts', 'benchmarks'].includes(q) ? q : 'profile';
+  });
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [users, setUsers] = useState<UserSummary[]>([]);
   const [segmentFilter, setSegmentFilter] = useState<'all' | 'warm' | 'cold_start'>('all');
@@ -39,7 +42,12 @@ export default function App() {
   const [benchmarks, setBenchmarks] = useState<BenchmarksResponse | null>(null);
 
   const [useLlmPersona, setUseLlmPersona] = useState(true);
-  const [rerankMode, setRerankMode] = useState<'auto' | 'none' | 'distilled' | 'deepseek' | 'adaptive'>('adaptive');
+  const [rerankMode, setRerankMode] = useState<'auto' | 'none' | 'distilled' | 'deepseek' | 'adaptive'>(() => {
+    const r = new URLSearchParams(window.location.search).get('rerank');
+    return r && ['auto', 'none', 'distilled', 'deepseek', 'adaptive'].includes(r)
+      ? (r as 'auto' | 'none' | 'distilled' | 'deepseek' | 'adaptive')
+      : 'adaptive';
+  });
   const [rankingModel, setRankingModel] = useState<'ensemble' | 'lgbm' | 'din'>('ensemble');
   const [objectiveMode, setObjectiveMode] = useState<'precision' | 'quality' | 'gmv_balanced'>('precision');
   const [mmrLambda, setMmrLambda] = useState(0.72);
