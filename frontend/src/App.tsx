@@ -175,7 +175,8 @@ export default function App() {
     await Promise.all([loadUserProfile(selectedUserId, false), runRecommend(selectedUserId)]);
   };
 
-  const showLeftRail = activeTab !== 'benchmarks' && activeTab !== 'cohorts';
+  const hideRailParam = new URLSearchParams(window.location.search).get('rail') === '0';
+  const showLeftRail = !hideRailParam && activeTab !== 'benchmarks' && activeTab !== 'cohorts';
 
   return (
     <div className="min-h-screen lg:h-screen lg:overflow-hidden flex flex-col bg-white text-[#111318]">

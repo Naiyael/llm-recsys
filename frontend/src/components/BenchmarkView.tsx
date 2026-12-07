@@ -270,13 +270,13 @@ export function BenchmarkView({ data }: BenchmarkViewProps) {
             </div>
           )}
 
-          <div className="grid grid-cols-1 xl:grid-cols-12 gap-8">
-            <div className="xl:col-span-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            <div className="lg:col-span-6">
               <div className="text-xs text-[#525866] mb-1">帕累托前沿（气泡大小 = 每千次请求成本，越左上越优）</div>
               <EChartBox option={paretoChartOption} height={310} />
             </div>
 
-            <div className="xl:col-span-6 overflow-x-auto">
+            <div className="lg:col-span-6 overflow-x-auto">
               <table className="w-full text-left text-xs border-t border-[#111318]">
                 <thead className="border-b border-[#E5E7EB] text-[#525866]">
                   <tr>

@@ -448,9 +448,9 @@ export function FunnelView({
               const dinEvidence = trace.din_attention_evidence || [];
 
               return (
-                <article key={item.item_id} className="py-5 grid grid-cols-1 xl:grid-cols-12 gap-6">
+                <article key={item.item_id} className="py-5 grid grid-cols-1 lg:grid-cols-12 gap-5">
                   {/* Rank + Product Info (5 cols) */}
-                  <div className="xl:col-span-5 flex gap-4">
+                  <div className="lg:col-span-5 flex gap-3.5">
                     <div className="w-10 shrink-0 pt-0.5">
                       <div className="font-mono-num text-lg font-semibold text-[#111318] leading-none">
                         {String(entry.final_rank).padStart(2, '0')}
@@ -509,7 +509,7 @@ export function FunnelView({
                   </div>
 
                   {/* Explanation + DIN Target Attention + Live Feedback (4 cols) */}
-                  <div className="xl:col-span-4 xl:pl-5 xl:border-l xl:border-[#F0F1F4] flex flex-col justify-between gap-3">
+                  <div className="lg:col-span-4 lg:pl-4 lg:border-l lg:border-[#F0F1F4] flex flex-col justify-between gap-3">
                     <div className="space-y-2.5">
                       <p className="text-[13px] text-[#2A2F3A] leading-relaxed">{liveExplanation}</p>
 
@@ -594,7 +594,7 @@ export function FunnelView({
                   </div>
 
                   {/* TreeSHAP Attribution (3 cols) */}
-                  <div className="xl:col-span-3 xl:pl-5 xl:border-l xl:border-[#F0F1F4] space-y-2">
+                  <div className="lg:col-span-3 lg:pl-4 lg:border-l lg:border-[#F0F1F4] space-y-2">
                     <div className="flex items-baseline justify-between text-xs">
                       <span className="text-[#525866]">LightGBM TreeSHAP</span>
                       <span className="font-mono-num text-[#111318]">#{trace.ranking_rank}</span>
