@@ -1,0 +1,74 @@
+[
+  {
+    "user_id": "AG73BVBKUOH22USSFJA5ZWL7AKXA",
+    "segment": "warm",
+    "persona_title": "平价护肤彩妆多面手",
+    "top_item": "WIS Intensive Hydrating Facial Mask Smoothing Face",
+    "llm_rerank_applied": true,
+    "relevance": 4.5,
+    "faithfulness": 4.0,
+    "persuasiveness": 4.0,
+    "comment": "贴合干皮保湿需求，但修复卖点略超标题",
+    "judge_mode": "deepseek_llm_judge"
+  },
+  {
+    "user_id": "AEETKAAQQXZE4H6J4GJMDOU5XQKQ",
+    "segment": "warm",
+    "persona_title": "平价功效护肤与个护工具爱好者",
+    "top_item": "Foot Peel Mask Coconut - For Cracked Heels, Dead S",
+    "llm_rerank_applied": true,
+    "relevance": 4.8,
+    "faithfulness": 4.5,
+    "persuasiveness": 4.2,
+    "comment": "足部去角质意图匹配，价格合理，评分略低未提及",
+    "judge_mode": "deepseek_llm_judge"
+  },
+  {
+    "user_id": "AFLJH2WSAZTXNLSRFFMNTX267ITQ",
+    "segment": "warm",
+    "persona_title": "平价天然护肤功效偏好者",
+    "top_item": "GOGALLJUG Jade Roller and Gua Sha,100% Natural Jad",
+    "llm_rerank_applied": true,
+    "relevance": 3.5,
+    "faithfulness": 4.5,
+    "persuasiveness": 3.8,
+    "comment": "天然材质与预算契合，但未直击湿疹护理核心需求",
+    "judge_mode": "deepseek_llm_judge"
+  },
+  {
+    "user_id": "AE3N3AA5MS5JRPFNPJ6XFMHGGPFQ",
+    "segment": "cold_start",
+    "persona_title": "平价指甲护理实用派",
+    "top_item": "Dr.'s Remedy Enriched Nail Polish, Resilient Rose,",
+    "llm_rerank_applied": true,
+    "relevance": 2.5,
+    "faithfulness": 3.5,
+    "persuasiveness": 3.0,
+    "comment": "品类偏离真菌修复需求，价格偏高",
+    "judge_mode": "deepseek_llm_judge"
+  },
+  {
+    "user_id": "AFGKSYB2IRQBKAKPBGKDCKVIJU3A",
+    "segment": "cold_start",
+    "persona_title": "护发工具避雷型谨慎消费者",
+    "top_item": "Curling Iron, Curling Wand Set with Hair Straighte",
+    "llm_rerank_applied": true,
+    "relevance": 4.5,
+    "faithfulness": 4.5,
+    "persuasiveness": 4.0,
+    "comment": "贴合避雷痛点，但缠发规避说法略牵强",
+    "judge_mode": "deepseek_llm_judge"
+  },
+  {
+    "user_id": "AGT7Q3T4YJNAM2CPU4WY2FG4XSSA",
+    "segment": "cold_start",
+    "persona_title": "卷发保湿护理新手偏好者",
+    "top_item": "THE MANE CHOICE - Crystal Orchid Biotin Infused St",
+    "llm_rerank_applied": true,
+    "relevance": 4.5,
+    "faithfulness": 5.0,
+    "persuasiveness": 4.0,
+    "comment": "同品牌生物素平价，契合画像但非护发素",
+    "judge_mode": "deepseek_llm_judge"
+  }
+]

@@ -1,0 +1,148 @@
+project:
+  name: "LLM-RecSys V2 Cross-Domain Personalization"
+  seed: 42
+  device: "auto"  # auto -> cuda if available else cpu
+
+paths:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  vector_dir: "data/vectors"
+  artifact_dir: "artifacts"
+  experiments_dir: "experiments"
+  sqlite_db: "data/llm_recsys.db"
+
+dataset:
+  source: "amazon_2023"
+  category: "All_Beauty+Health_and_Personal_Care"
+  categories:
+    - "All_Beauty"
+    - "Health_and_Personal_Care"
+  base_review_url: "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/review_categories"
+  base_meta_url: "https://mcauleylab.ucsd.edu/public_datasets/data/amazon_2023/raw/meta_categories"
+  min_item_interactions: 3
+  warm_user_min_interactions: 5
+  cold_user_min_interactions: 2
+  cold_user_max_interactions: 3
+  max_warm_users: 4200
+  max_cold_users: 1500
+  max_items: 14000
+  max_raw_reviews_scan: 750000
+  positive_rating_threshold: 3.5
+
+embedding:
+  model_name: "intfloat/multilingual-e5-small"
+  batch_size: 128
+  max_length: 256
+  normalize: true
+
+retrieval:
+  top_k_per_channel: 50
+  merged_top_k: 120
+  two_tower:
+    embedding_dim: 64
+    hidden_dim: 128
+    epochs: 22
+    batch_size: 512
+    lr: 0.002
+    temperature: 0.07
+    weight_decay: 0.0001
+  sasrec:
+    max_seq_len: 30
+    hidden_dim: 64
+    num_heads: 2
+    num_layers: 2
+    dropout: 0.2
+    epochs: 22
+    batch_size: 256
+    lr: 0.001
+  channel_weights:
+    warm:
+      two_tower: 0.30
+      sasrec: 0.35
+      llm_persona: 0.20
+      itemcf: 0.10
+      popularity: 0.05
+    cold_start:
+      two_tower: 0.15
+      sasrec: 0.15
+      llm_persona: 0.45
+      itemcf: 0.05
+      popularity: 0.20
+
+ranking:
+  candidate_pool_size: 40
+  negatives_per_positive: 4
+  lightgbm:
+    objective: "lambdarank"
+    metric: "ndcg"
+    ndcg_eval_at: [5, 10]
+    num_leaves: 31
+    learning_rate: 0.05
+    n_estimators: 280
+    min_child_samples: 20
+    subsample: 0.8
+    colsample_bytree: 0.8
+  din:
+    embedding_dim: 64
+    max_seq_len: 25
+    epochs: 14
+    batch_size: 256
+    lr: 0.0015
+    dropout: 0.2
+    ensemble_lgbm_weight: 0.74
+  multi_objective:
+    precision:
+      beta_quality: 0.0
+      beta_gmv: 0.0
+    quality:
+      beta_quality: 0.28
+      beta_gmv: 0.04
+    gmv_balanced:
+      beta_quality: 0.18
+      beta_gmv: 0.22
+
+distillation:
+  teacher_train_users: 180
+  eval_users_per_slice: 55
+  candidate_k: 20
+  student_hidden_dim: 96
+  student_heads: 4
+  student_layers: 2
+  student_epochs: 35
+  student_lr: 0.0015
+  temperature: 0.30
+  kl_weight: 0.55
+  pairwise_weight: 0.35
+  gt_weight: 0.10
+
+router:
+  drift_threshold: 0.45
+  entropy_threshold: 0.86
+  cold_start_to_llm: true
+  cross_domain_to_llm: true
+
+cohorts:
+  min_k: 5
+  max_k: 8
+  scatter_max_points: 1200
+
+llm:
+  provider: "opencode_go"
+  base_url: "https://opencode.ai/zen/go/v1"
+  model: "deepseek-v4.1-flash"
+  temperature: 0.2
+  timeout_seconds: 30.0
+  max_retries: 2
+  enable_cache: true
+  rerank_candidate_k: 20
+  final_top_k: 10
+  mmr_lambda: 0.72
+  input_cost_per_1m_usd: 0.27
+  output_cost_per_1m_usd: 1.10
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  cors_origins:
+    - "http://localhost:5173"
+    - "http://127.0.0.1:5173"

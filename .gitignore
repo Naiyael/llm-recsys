@@ -1,0 +1,38 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+
+# Secrets
+.env
+
+# Large Data, Models & Local DB
+data/raw/
+data/processed/
+data/vectors/
+data/*.db
+data/*.db-wal
+data/*.db-shm
+artifacts/
+*.pt
+*.pth
+*.pkl
+*.joblib
+*.faiss
+*.jsonl.gz
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Logs & OS
+*.log
+.DS_Store
+Thumbs.db
+
+# Personal Local Study Notes (keep local, do not publish to GitHub)
+docs/ZERO_TO_HERO_STUDY_GUIDE.md

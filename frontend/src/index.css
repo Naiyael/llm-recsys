@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --paper: #FFFFFF;
+    --rail: #F7F8FA;
+    --rule: #E5E7EB;
+    --rule-subtle: #F0F1F4;
+    --ink: #111318;
+    --ink-2: #525866;
+    --ink-3: #868C98;
+    --accent: #1F3A8A;
+    --llm: #0D6E5D;
+    --warn: #9A5B13;
+    --neg: #B91C1C;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    font-family: "IBM Plex Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--paper);
+    color: var(--ink);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  .font-editorial {
+    font-family: "Newsreader", "Noto Serif SC", Georgia, serif;
+  }
+
+  .font-mono-num {
+    font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Minimal hairline scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D8DCE3;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B3B9C5;
+}

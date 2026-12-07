@@ -1,0 +1,38 @@
+{
+  "generated_at": "2026-12-07T06:32:46.409916+00:00",
+  "device": "cuda",
+  "benchmarks": [
+    {
+      "rerank_mode": "distilled",
+      "concurrency": 20,
+      "total_requests": 160,
+      "succeeded": 160,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "wall_seconds": 5.67,
+      "qps": 28.24,
+      "latency_ms": {
+        "p50": 702.88,
+        "p95": 767.69,
+        "p99": 782.7,
+        "mean": 693.66
+      }
+    },
+    {
+      "rerank_mode": "none",
+      "concurrency": 20,
+      "total_requests": 160,
+      "succeeded": 160,
+      "errors": 0,
+      "error_rate_pct": 0.0,
+      "wall_seconds": 5.76,
+      "qps": 27.78,
+      "latency_ms": {
+        "p50": 706.47,
+        "p95": 791.95,
+        "p99": 873.51,
+        "mean": 700.75
+      }
+    }
+  ]
+}

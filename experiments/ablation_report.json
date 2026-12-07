@@ -1,0 +1,793 @@
+{
+  "generated_at": "2026-12-07T06:26:28.608401+00:00",
+  "dataset": "amazon_2023/All_Beauty+Health_and_Personal_Care",
+  "device": "cuda",
+  "evaluated_users": {
+    "overall": 750,
+    "warm": 450,
+    "cold_start": 300,
+    "cross_domain": 366
+  },
+  "training_stats": {
+    "two_tower": {
+      "final_train_loss": 7.0026,
+      "num_users": 3690,
+      "num_items": 10621
+    },
+    "sasrec": {
+      "final_train_loss": 4.3133,
+      "num_train_sequences": 3690
+    },
+    "din": {
+      "final_train_loss": 0.3571,
+      "num_samples": 49545
+    },
+    "lgbm_full": {
+      "best_iteration": 51,
+      "feature_importances": {
+        "pop_score": 0.22796,
+        "sasrec_score": 0.19339,
+        "semantic_neural_synergy": 0.11692,
+        "item_log_rating_num": 0.06041,
+        "item_log_price": 0.04935,
+        "price_abs_diff": 0.04559,
+        "domain_affinity": 0.04241,
+        "price_ratio": 0.04085,
+        "tt_score": 0.0378,
+        "last_item_sem_sim": 0.03775,
+        "item_avg_rating": 0.03433,
+        "user_exploration_entropy": 0.02972,
+        "user_log_interactions": 0.02662,
+        "cat_affinity": 0.01628,
+        "hist_sem_sim": 0.01561,
+        "brand_affinity": 0.0111,
+        "persona_sem_sim": 0.00651,
+        "is_cross_domain_item": 0.00622,
+        "itemcf_score": 0.00115
+      }
+    },
+    "cohorts": {
+      "optimal_k": 5,
+      "silhouette_score": 0.2017
+    }
+  },
+  "feature_importances": [
+    {
+      "feature": "pop_score",
+      "label": "商品口碑热度分",
+      "gain_share": 0.22796
+    },
+    {
+      "feature": "sasrec_score",
+      "label": "SASRec 序列意图分",
+      "gain_share": 0.19339
+    },
+    {
+      "feature": "semantic_neural_synergy",
+      "label": "语义×行为交叉增益",
+      "gain_share": 0.11692
+    },
+    {
+      "feature": "item_log_rating_num",
+      "label": "商品评价规模",
+      "gain_share": 0.06041
+    },
+    {
+      "feature": "item_log_price",
+      "label": "商品价格对数",
+      "gain_share": 0.04935
+    },
+    {
+      "feature": "price_abs_diff",
+      "label": "客单价偏差",
+      "gain_share": 0.04559
+    },
+    {
+      "feature": "domain_affinity",
+      "label": "用户垂类域亲和",
+      "gain_share": 0.04241
+    },
+    {
+      "feature": "price_ratio",
+      "label": "价格带契合比",
+      "gain_share": 0.04085
+    },
+    {
+      "feature": "tt_score",
+      "label": "双塔协同匹配分",
+      "gain_share": 0.0378
+    },
+    {
+      "feature": "last_item_sem_sim",
+      "label": "最近交互即时相似",
+      "gain_share": 0.03775
+    },
+    {
+      "feature": "item_avg_rating",
+      "label": "商品历史均分",
+      "gain_share": 0.03433
+    },
+    {
+      "feature": "user_exploration_entropy",
+      "label": "用户探索熵",
+      "gain_share": 0.02972
+    },
+    {
+      "feature": "user_log_interactions",
+      "label": "用户活跃度",
+      "gain_share": 0.02662
+    },
+    {
+      "feature": "cat_affinity",
+      "label": "用户品类历史亲和",
+      "gain_share": 0.01628
+    },
+    {
+      "feature": "hist_sem_sim",
+      "label": "历史偏好语义相似",
+      "gain_share": 0.01561
+    },
+    {
+      "feature": "brand_affinity",
+      "label": "用户品牌忠诚亲和",
+      "gain_share": 0.0111
+    },
+    {
+      "feature": "persona_sem_sim",
+      "label": "LLM 画像语义匹配",
+      "gain_share": 0.00651
+    },
+    {
+      "feature": "is_cross_domain_item",
+      "label": "跨域探索商品标记",
+      "gain_share": 0.00622
+    },
+    {
+      "feature": "itemcf_score",
+      "label": "ItemCF 协同关联分",
+      "gain_share": 0.00115
+    }
+  ],
+  "models": {
+    "Popularity": {
+      "metrics": {
+        "overall": {
+          "num_users": 750.0,
+          "recall@5": 0.01067,
+          "ndcg@5": 0.00539,
+          "recall@10": 0.01333,
+          "ndcg@10": 0.00626,
+          "recall@20": 0.01867,
+          "ndcg@20": 0.00765,
+          "mrr@10": 0.0041,
+          "coverage@10": 0.00122,
+          "ild@10": 0.18268,
+          "novelty@10": 10.1927,
+          "expected_aov@10": 19.47
+        },
+        "warm": {
+          "num_users": 450.0,
+          "recall@5": 0.00889,
+          "ndcg@5": 0.0049,
+          "recall@10": 0.01111,
+          "ndcg@10": 0.00557,
+          "recall@20": 0.01333,
+          "ndcg@20": 0.00619,
+          "mrr@10": 0.00391,
+          "coverage@10": 0.00122,
+          "ild@10": 0.18276,
+          "novelty@10": 10.2001,
+          "expected_aov@10": 19.57
+        },
+        "cold_start": {
+          "num_users": 300.0,
+          "recall@5": 0.01333,
+          "ndcg@5": 0.00612,
+          "recall@10": 0.01667,
+          "ndcg@10": 0.00731,
+          "recall@20": 0.02667,
+          "ndcg@20": 0.00985,
+          "mrr@10": 0.00439,
+          "coverage@10": 0.00104,
+          "ild@10": 0.18255,
+          "novelty@10": 10.1817,
+          "expected_aov@10": 19.32
+        },
+        "cross_domain": {
+          "num_users": 366.0,
+          "recall@5": 0.01913,
+          "ndcg@5": 0.00986,
+          "recall@10": 0.02459,
+          "ndcg@10": 0.01166,
+          "recall@20": 0.03552,
+          "ndcg@20": 0.0145,
+          "mrr@10": 0.00773,
+          "coverage@10": 0.00113,
+          "ild@10": 0.18267,
+          "novelty@10": 10.1929,
+          "expected_aov@10": 19.49
+        }
+      },
+      "latency_ms": {
+        "p50": 0.02,
+        "p95": 0.02
+      }
+    },
+    "ItemCF": {
+      "metrics": {
+        "overall": {
+          "num_users": 750.0,
+          "recall@5": 0.01067,
+          "ndcg@5": 0.00569,
+          "recall@10": 0.01467,
+          "ndcg@10": 0.00693,
+          "recall@20": 0.02267,
+          "ndcg@20": 0.00899,
+          "mrr@10": 0.00457,
+          "coverage@10": 0.30487,
+          "ild@10": 0.18151,
+          "novelty@10": 12.4537,
+          "expected_aov@10": 19.07
+        },
+        "warm": {
+          "num_users": 450.0,
+          "recall@5": 0.01333,
+          "ndcg@5": 0.00722,
+          "recall@10": 0.01778,
+          "ndcg@10": 0.00859,
+          "recall@20": 0.02444,
+          "ndcg@20": 0.01034,
+          "mrr@10": 0.00578,
+          "coverage@10": 0.24536,
+          "ild@10": 0.18092,
+          "novelty@10": 12.9745,
+          "expected_aov@10": 18.82
+        },
+        "cold_start": {
+          "num_users": 300.0,
+          "recall@5": 0.00667,
+          "ndcg@5": 0.00339,
+          "recall@10": 0.01,
+          "ndcg@10": 0.00444,
+          "recall@20": 0.02,
+          "ndcg@20": 0.00695,
+          "mrr@10": 0.00275,
+          "coverage@10": 0.10413,
+          "ild@10": 0.18238,
+          "novelty@10": 11.6725,
+          "expected_aov@10": 19.44
+        },
+        "cross_domain": {
+          "num_users": 366.0,
+          "recall@5": 0.0082,
+          "ndcg@5": 0.00415,
+          "recall@10": 0.01093,
+          "ndcg@10": 0.00501,
+          "recall@20": 0.02459,
+          "ndcg@20": 0.00848,
+          "mrr@10": 0.00316,
+          "coverage@10": 0.17013,
+          "ild@10": 0.1816,
+          "novelty@10": 12.2365,
+          "expected_aov@10": 19.36
+        }
+      },
+      "latency_ms": {
+        "p50": 0.05,
+        "p95": 0.41
+      }
+    },
+    "Two-Tower": {
+      "metrics": {
+        "overall": {
+          "num_users": 750.0,
+          "recall@5": 0.00533,
+          "ndcg@5": 0.00336,
+          "recall@10": 0.01333,
+          "ndcg@10": 0.00597,
+          "recall@20": 0.01733,
+          "ndcg@20": 0.00696,
+          "mrr@10": 0.00375,
+          "coverage@10": 0.35948,
+          "ild@10": 0.16503,
+          "novelty@10": 12.8617,
+          "expected_aov@10": 18.61
+        },
+        "warm": {
+          "num_users": 450.0,
+          "recall@5": 0.00889,
+          "ndcg@5": 0.00561,
+          "recall@10": 0.01333,
+          "ndcg@10": 0.00702,
+          "recall@20": 0.02,
+          "ndcg@20": 0.00867,
+          "mrr@10": 0.00501,
+          "coverage@10": 0.24885,
+          "ild@10": 0.16235,
+          "novelty@10": 12.6369,
+          "expected_aov@10": 18.09
+        },
+        "cold_start": {
+          "num_users": 300.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.01333,
+          "ndcg@10": 0.00439,
+          "recall@20": 0.01333,
+          "ndcg@20": 0.00439,
+          "mrr@10": 0.00186,
+          "coverage@10": 0.19348,
+          "ild@10": 0.16905,
+          "novelty@10": 13.1991,
+          "expected_aov@10": 19.4
+        },
+        "cross_domain": {
+          "num_users": 366.0,
+          "recall@5": 0.0,
+          "ndcg@5": 0.0,
+          "recall@10": 0.00546,
+          "ndcg@10": 0.0017,
+          "recall@20": 0.01093,
+          "ndcg@20": 0.00299,
+          "mrr@10": 0.00066,
+          "coverage@10": 0.23077,
+          "ild@10": 0.16708,
+          "novelty@10": 12.9125,
+          "expected_aov@10": 18.53
+        }
+      },
+      "latency_ms": {
+        "p50": 0.3,
+        "p95": 0.35
+      }
+    },
+    "SASRec": {
+      "metrics": {
+        "overall": {
+          "num_users": 750.0,
+          "recall@5": 0.00667,
+          "ndcg@5": 0.00475,
+          "recall@10": 0.012,
+          "ndcg@10": 0.00638,
+          "recall@20": 0.01467,
+          "ndcg@20": 0.00707,
+          "mrr@10": 0.00473,
+          "coverage@10": 0.30666,
+          "ild@10": 0.17521,
+          "novelty@10": 12.757,
+          "expected_aov@10": 18.86
+        },
+        "warm": {
+          "num_users": 450.0,
+          "recall@5": 0.00889,
+          "ndcg@5": 0.0068,
+          "recall@10": 0.01556,
+          "ndcg@10": 0.00888,
+          "recall@20": 0.02,
+          "ndcg@20": 0.01002,
+          "mrr@10": 0.00693,
+          "coverage@10": 0.21966,
+          "ild@10": 0.17457,
+          "novelty@10": 12.5905,
+          "expected_aov@10": 18.9
+        },
+        "cold_start": {
+          "num_users": 300.0,
+          "recall@5": 0.00333,
+          "ndcg@5": 0.00167,
+          "recall@10": 0.00667,
+          "ndcg@10": 0.00263,
+          "recall@20": 0.00667,
+          "ndcg@20": 0.00263,
+          "mrr@10": 0.00144,
+          "coverage@10": 0.15187,
+          "ild@10": 0.17617,
+          "novelty@10": 13.0067,
+          "expected_aov@10": 18.8
+        },
+        "cross_domain": {
+          "num_users": 366.0,
+          "recall@5": 0.00546,
+          "ndcg@5": 0.00391,
+          "recall@10": 0.01366,
+          "ndcg@10": 0.00646,
+          "recall@20": 0.01366,
+          "ndcg@20": 0.00646,
+          "mrr@10": 0.00442,
+          "coverage@10": 0.20657,
+          "ild@10": 0.17664,
+          "novelty@10": 12.8089,
+          "expected_aov@10": 19.16
+        }
+      },
+      "latency_ms": {
+        "p50": 2.92,
+        "p95": 4.55
+      }
+    },
+    "Persona Semantic": {
+      "metrics": {
+        "overall": {
+          "num_users": 750.0,
+          "recall@5": 0.01333,
+          "ndcg@5": 0.00961,
+          "recall@10": 0.024,
+          "ndcg@10": 0.01307,
+          "recall@20": 0.02933,
+          "ndcg@20": 0.01444,
+          "mrr@10": 0.00981,
+          "coverage@10": 0.27916,
+          "ild@10": 0.13684,
+          "novelty@10": 13.6366,
+          "expected_aov@10": 18.76
+        },
+        "warm": {
+          "num_users": 450.0,
+          "recall@5": 0.01333,
+          "ndcg@5": 0.01058,
+          "recall@10": 0.03111,
+          "ndcg@10": 0.01635,
+          "recall@20": 0.03778,
+          "ndcg@20": 0.01802,
+          "mrr@10": 0.01202,
+          "coverage@10": 0.19763,
+          "ild@10": 0.13513,
+          "novelty@10": 13.5905,
+          "expected_aov@10": 18.05
+        },
+        "cold_start": {
+          "num_users": 300.0,
+          "recall@5": 0.01333,
+          "ndcg@5": 0.00816,
+          "recall@10": 0.01333,
+          "ndcg@10": 0.00816,
+          "recall@20": 0.01667,
+          "ndcg@20": 0.00906,
+          "mrr@10": 0.0065,
+          "coverage@10": 0.15262,
+          "ild@10": 0.13941,
+          "novelty@10": 13.7056,
+          "expected_aov@10": 19.82
+        },
+        "cross_domain": {
+          "num_users": 366.0,
+          "recall@5": 0.00546,
+          "ndcg@5": 0.00278,
+          "recall@10": 0.01093,
+          "ndcg@10": 0.00454,
+          "recall@20": 0.01366,
+          "ndcg@20": 0.00524,
+          "mrr@10": 0.00264,
+          "coverage@10": 0.17654,
+          "ild@10": 0.13721,
+          "novelty@10": 13.6607,
+          "expected_aov@10": 19.54
+        }
+      },
+      "latency_ms": {
+        "p50": 0.68,
+        "p95": 0.93
+      }
+    },
+    "LightGBM (No Persona)": {
+      "metrics": {
+        "overall": {
+          "num_users": 750.0,
+          "recall@5": 0.01467,
+          "ndcg@5": 0.01111,
+          "recall@10": 0.02267,
+          "ndcg@10": 0.01372,
+          "recall@20": 0.03333,
+          "ndcg@20": 0.01636,
+          "mrr@10": 0.01106,
+          "coverage@10": 0.23651,
+          "ild@10": 0.16759,
+          "novelty@10": 12.4714,
+          "expected_aov@10": 20.7
+        },
+        "warm": {
+          "num_users": 450.0,
+          "recall@5": 0.01778,
+          "ndcg@5": 0.01186,
+          "recall@10": 0.02889,
+          "ndcg@10": 0.0154,
+          "recall@20": 0.04667,
+          "ndcg@20": 0.01981,
+          "mrr@10": 0.0114,
+          "coverage@10": 0.17418,
+          "ild@10": 0.16657,
+          "novelty@10": 12.3833,
+          "expected_aov@10": 20.08
+        },
+        "cold_start": {
+          "num_users": 300.0,
+          "recall@5": 0.01,
+          "ndcg@5": 0.01,
+          "recall@10": 0.01333,
+          "ndcg@10": 0.01119,
+          "recall@20": 0.01333,
+          "ndcg@20": 0.01119,
+          "mrr@10": 0.01056,
+          "coverage@10": 0.13492,
+          "ild@10": 0.16912,
+          "novelty@10": 12.6036,
+          "expected_aov@10": 21.62
+        },
+        "cross_domain": {
+          "num_users": 366.0,
+          "recall@5": 0.0082,
+          "ndcg@5": 0.00664,
+          "recall@10": 0.01639,
+          "ndcg@10": 0.00931,
+          "recall@20": 0.02732,
+          "ndcg@20": 0.01206,
+          "mrr@10": 0.00727,
+          "coverage@10": 0.16354,
+          "ild@10": 0.16982,
+          "novelty@10": 12.4805,
+          "expected_aov@10": 20.76
+        }
+      },
+      "latency_ms": {
+        "p50": 15.73,
+        "p95": 19.05
+      }
+    },
+    "DIN Target Attention": {
+      "metrics": {
+        "overall": {
+          "num_users": 750.0,
+          "recall@5": 0.008,
+          "ndcg@5": 0.00486,
+          "recall@10": 0.01067,
+          "ndcg@10": 0.00569,
+          "recall@20": 0.01733,
+          "ndcg@20": 0.00741,
+          "mrr@10": 0.00414,
+          "coverage@10": 0.04566,
+          "ild@10": 0.19132,
+          "novelty@10": 10.7079,
+          "expected_aov@10": 21.64
+        },
+        "warm": {
+          "num_users": 450.0,
+          "recall@5": 0.00667,
+          "ndcg@5": 0.00444,
+          "recall@10": 0.00889,
+          "ndcg@10": 0.00511,
+          "recall@20": 0.01333,
+          "ndcg@20": 0.00622,
+          "mrr@10": 0.00395,
+          "coverage@10": 0.03587,
+          "ild@10": 0.19145,
+          "novelty@10": 10.7237,
+          "expected_aov@10": 21.75
+        },
+        "cold_start": {
+          "num_users": 300.0,
+          "recall@5": 0.01,
+          "ndcg@5": 0.0055,
+          "recall@10": 0.01333,
+          "ndcg@10": 0.00655,
+          "recall@20": 0.02333,
+          "ndcg@20": 0.00919,
+          "mrr@10": 0.00442,
+          "coverage@10": 0.02156,
+          "ild@10": 0.19113,
+          "novelty@10": 10.6843,
+          "expected_aov@10": 21.49
+        },
+        "cross_domain": {
+          "num_users": 366.0,
+          "recall@5": 0.01366,
+          "ndcg@5": 0.00825,
+          "recall@10": 0.01913,
+          "ndcg@10": 0.00993,
+          "recall@20": 0.03005,
+          "ndcg@20": 0.01277,
+          "mrr@10": 0.00711,
+          "coverage@10": 0.03154,
+          "ild@10": 0.19138,
+          "novelty@10": 10.6936,
+          "expected_aov@10": 21.54
+        }
+      },
+      "latency_ms": {
+        "p50": 5.76,
+        "p95": 9.43
+      }
+    },
+    "Hybrid LightGBM (+Persona)": {
+      "metrics": {
+        "overall": {
+          "num_users": 750.0,
+          "recall@5": 0.02533,
+          "ndcg@5": 0.01757,
+          "recall@10": 0.03333,
+          "ndcg@10": 0.02016,
+          "recall@20": 0.04667,
+          "ndcg@20": 0.02357,
+          "mrr@10": 0.01609,
+          "coverage@10": 0.24235,
+          "ild@10": 0.16161,
+          "novelty@10": 13.0603,
+          "expected_aov@10": 21.19
+        },
+        "warm": {
+          "num_users": 450.0,
+          "recall@5": 0.03111,
+          "ndcg@5": 0.02035,
+          "recall@10": 0.04,
+          "ndcg@10": 0.02313,
+          "recall@20": 0.06,
+          "ndcg@20": 0.02823,
+          "mrr@10": 0.0179,
+          "coverage@10": 0.18087,
+          "ild@10": 0.16266,
+          "novelty@10": 12.8434,
+          "expected_aov@10": 20.57
+        },
+        "cold_start": {
+          "num_users": 300.0,
+          "recall@5": 0.01667,
+          "ndcg@5": 0.01339,
+          "recall@10": 0.02333,
+          "ndcg@10": 0.01569,
+          "recall@20": 0.02667,
+          "ndcg@20": 0.01659,
+          "mrr@10": 0.01337,
+          "coverage@10": 0.13888,
+          "ild@10": 0.16004,
+          "novelty@10": 13.3856,
+          "expected_aov@10": 22.12
+        },
+        "cross_domain": {
+          "num_users": 366.0,
+          "recall@5": 0.01913,
+          "ndcg@5": 0.01232,
+          "recall@10": 0.01913,
+          "ndcg@10": 0.01232,
+          "recall@20": 0.02732,
+          "ndcg@20": 0.01438,
+          "mrr@10": 0.01011,
+          "coverage@10": 0.17051,
+          "ild@10": 0.16182,
+          "novelty@10": 13.1378,
+          "expected_aov@10": 21.38
+        }
+      },
+      "latency_ms": {
+        "p50": 18.08,
+        "p95": 21.9
+      }
+    },
+    "DIN + LightGBM Ensemble": {
+      "metrics": {
+        "overall": {
+          "num_users": 750.0,
+          "recall@5": 0.02533,
+          "ndcg@5": 0.01757,
+          "recall@10": 0.03333,
+          "ndcg@10": 0.02016,
+          "recall@20": 0.04667,
+          "ndcg@20": 0.02357,
+          "mrr@10": 0.01609,
+          "coverage@10": 0.24235,
+          "ild@10": 0.16161,
+          "novelty@10": 13.0603,
+          "expected_aov@10": 21.19
+        },
+        "warm": {
+          "num_users": 450.0,
+          "recall@5": 0.03111,
+          "ndcg@5": 0.02035,
+          "recall@10": 0.04,
+          "ndcg@10": 0.02313,
+          "recall@20": 0.06,
+          "ndcg@20": 0.02823,
+          "mrr@10": 0.0179,
+          "coverage@10": 0.18087,
+          "ild@10": 0.16266,
+          "novelty@10": 12.8434,
+          "expected_aov@10": 20.57
+        },
+        "cold_start": {
+          "num_users": 300.0,
+          "recall@5": 0.01667,
+          "ndcg@5": 0.01339,
+          "recall@10": 0.02333,
+          "ndcg@10": 0.01569,
+          "recall@20": 0.02667,
+          "ndcg@20": 0.01659,
+          "mrr@10": 0.01337,
+          "coverage@10": 0.13888,
+          "ild@10": 0.16004,
+          "novelty@10": 13.3856,
+          "expected_aov@10": 22.12
+        },
+        "cross_domain": {
+          "num_users": 366.0,
+          "recall@5": 0.01913,
+          "ndcg@5": 0.01232,
+          "recall@10": 0.01913,
+          "ndcg@10": 0.01232,
+          "recall@20": 0.02732,
+          "ndcg@20": 0.01438,
+          "mrr@10": 0.01011,
+          "coverage@10": 0.17051,
+          "ild@10": 0.16182,
+          "novelty@10": 13.1378,
+          "expected_aov@10": 21.38
+        }
+      },
+      "latency_ms": {
+        "p50": 22.02,
+        "p95": 28.85
+      }
+    },
+    "Ensemble + Multi-Objective (GMV)": {
+      "metrics": {
+        "overall": {
+          "num_users": 750.0,
+          "recall@5": 0.024,
+          "ndcg@5": 0.01726,
+          "recall@10": 0.036,
+          "ndcg@10": 0.02113,
+          "recall@20": 0.04533,
+          "ndcg@20": 0.02356,
+          "mrr@10": 0.01659,
+          "coverage@10": 0.23698,
+          "ild@10": 0.1623,
+          "novelty@10": 13.1029,
+          "expected_aov@10": 23.82
+        },
+        "warm": {
+          "num_users": 450.0,
+          "recall@5": 0.02889,
+          "ndcg@5": 0.02056,
+          "recall@10": 0.04667,
+          "ndcg@10": 0.02622,
+          "recall@20": 0.05778,
+          "ndcg@20": 0.02913,
+          "mrr@10": 0.02005,
+          "coverage@10": 0.17663,
+          "ild@10": 0.16351,
+          "novelty@10": 12.8837,
+          "expected_aov@10": 22.72
+        },
+        "cold_start": {
+          "num_users": 300.0,
+          "recall@5": 0.01667,
+          "ndcg@5": 0.01231,
+          "recall@10": 0.02,
+          "ndcg@10": 0.0135,
+          "recall@20": 0.02667,
+          "ndcg@20": 0.0152,
+          "mrr@10": 0.01139,
+          "coverage@10": 0.13652,
+          "ild@10": 0.16049,
+          "novelty@10": 13.4316,
+          "expected_aov@10": 25.47
+        },
+        "cross_domain": {
+          "num_users": 366.0,
+          "recall@5": 0.01639,
+          "ndcg@5": 0.01091,
+          "recall@10": 0.01913,
+          "ndcg@10": 0.01173,
+          "recall@20": 0.02459,
+          "ndcg@20": 0.01319,
+          "mrr@10": 0.00941,
+          "coverage@10": 0.1643,
+          "ild@10": 0.16279,
+          "novelty@10": 13.1743,
+          "expected_aov@10": 24.64
+        }
+      },
+      "latency_ms": {
+        "p50": 22.32,
+        "p95": 29.15
+      }
+    }
+  }
+}
